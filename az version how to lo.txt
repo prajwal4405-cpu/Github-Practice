@@ -1,0 +1,21 @@
+az version
+az login --use-device-code
+az account list -o table
+az account set --subscription "<SUBSCRIPTION_ID>"
+az account show -o table
+az group list -o table
+az group show --name "<RESOURCE_GROUP>" -o table
+mkdir -p ~/.ssh
+chmod 700 ~/.ssh
+ssh-keygen -t ed25519 -f ~/.ssh/myazurekey
+ls -la ~/.ssh
+chmod 600 ~/.ssh/myazurekey
+az vm create --resource-group "<RESOURCE_GROUP>" --name "my-vm" --image "Ubuntu2204" --size
+"Standard_D2als_v6" --admin-username "azureuser" --ssh-key-values ~/.ssh/myazurekey.pub
+az vm list -d -o table
+az vm show -d --resource-group "<RESOURCE_GROUP>" --name "my-vm" --query publicIps -o tsv
+ssh -i ~/.ssh/myazurekey azureuser@<PUBLIC_IP>
+whoami
+hostname
+exit
+Use the detailed numbered sections during the practical. This final list is only a revision checklist.
