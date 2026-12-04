@@ -18,6 +18,12 @@
           "ec2:InstanceType": "t2.micro"
         }
       }
+    },
+    {
+      "Sid": "AllowCreateTags",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "*"
     }
   ]
 }
