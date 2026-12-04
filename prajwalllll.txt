@@ -2,20 +2,59 @@
   "Version": "2012-10-17",
   "Statement": [
     {
-      "Sid": "AllowEC2ConsoleRead",
+      "Sid": "AllowEC2Read",
       "Effect": "Allow",
       "Action": "ec2:Describe*",
       "Resource": "*"
     },
     {
-      "Sid": "AllowT2MicroMumbai",
+      "Sid": "AllowRunInstancesMumbaiResources",
       "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": [
+        "arn:aws:ec2:ap-south-1:*:subnet/*",
+        "arn:aws:ec2:ap-south-1:*:security-group/*",
+        "arn:aws:ec2:ap-south-1:*:network-interface/*",
+        "arn:aws:ec2:ap-south-1:*:volume/*",
+        "arn:aws:ec2:ap-south-1:*:key-pair/*",
+        "arn:aws:ec2:ap-south-1:*:instance/*"
+      ],
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "AllowRunInstancesAMI",
+      "Effect": "Allow",
+      "Action": "ec2:RunInstances",
+      "Resource": "arn:aws:ec2:ap-south-1::image/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
+    },
+    {
+      "Sid": "RestrictInstanceToT2Micro",
+      "Effect": "Deny",
       "Action": "ec2:RunInstances",
       "Resource": "*",
       "Condition": {
-        "StringEquals": {
-          "aws:RequestedRegion": "ap-south-1",
+        "StringNotEquals": {
           "ec2:InstanceType": "t2.micro"
+        }
+      }
+    },
+    {
+      "Sid": "DenyRunOutsideMumbai",
+      "Effect": "Deny",
+      "Action": "ec2:RunInstances",
+      "Resource": "*",
+      "Condition": {
+        "StringNotEquals": {
+          "aws:RequestedRegion": "ap-south-1"
         }
       }
     },
@@ -23,7 +62,12 @@
       "Sid": "AllowCreateTags",
       "Effect": "Allow",
       "Action": "ec2:CreateTags",
-      "Resource": "*"
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "ap-south-1"
+        }
+      }
     }
   ]
 }
