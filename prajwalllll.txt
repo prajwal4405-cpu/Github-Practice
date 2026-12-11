@@ -1,6 +1,6 @@
-aws kms encrypt \
+aws kms decrypt \
 --region eu-west-1 \
+--ciphertext-blob fileb://encrypted.bin \
 --key-id alias/prajwal-multicloud-key \
---plaintext fileb://original.txt \
---query CiphertextBlob \
---output text > encrypted.base64
+--query Plaintext \
+--output text > decrypted.base64
