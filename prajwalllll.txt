@@ -1,12 +1,6 @@
-ask 1 – Restricted EC2 Deployment
- → Policy screenshot
-
-Task 2 – Singapore Deployment Denied
- → Singapore ec2:RunInstances authorization-error screenshot
-
-Task 3/4 – AWS Systems Manager
- → Screenshot showing no inbound port 22
- → Screenshot of Session Manager + hostname output
-
-Task 5 – Microsoft Entra ID P1 vs P2
- → Add the comparison table and practical examples above.
+aws kms encrypt \
+--region eu-west-1 \
+--key-id alias/prajwal-multicloud-key \
+--plaintext fileb://original.txt \
+--query CiphertextBlob \
+--output text > encrypted.base64
