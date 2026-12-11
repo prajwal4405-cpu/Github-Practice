@@ -1,6 +1,6 @@
-aws kms decrypt \
---region eu-west-1 \
---ciphertext-blob fileb://encrypted.bin \
---key-id alias/prajwal-multicloud-key \
---query Plaintext \
---output text > decrypted.base64
+diff original.txt decrypted.txt
+Then:
+
+
+
+cmp -s original.txt decrypted.txt && echo "SUCCESS: Encryption and Decryption Completed"
