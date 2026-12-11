@@ -1,6 +1,29 @@
+mv decrypted.bin decrypted.txt
+✅ Step 2: Verify Both Files
+Run:
+
+
+
+cat original.txt
+Then:
+
+
+
+cat decrypted.txt
+Both should display the same text.
+
+✅ Step 3: Compare the Files
+Run:
+
+
+
 diff original.txt decrypted.txt
 Then:
 
 
 
 cmp -s original.txt decrypted.txt && echo "SUCCESS: Encryption and Decryption Completed"
+🎯 Expected Output
+
+
+SUCCESS: Encryption and Decryption Completed
