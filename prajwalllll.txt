@@ -1,1 +1,20 @@
-sudo mount -t efs -o tls fs-03814a1037aa3ff8e:/ /mnt/efs
+1. Cost
+
+Helps identify resources that are not being used properly or are costing more than necessary.
+Suggests ways to reduce Azure spending, such as resizing underutilized virtual machines.
+2. Security
+
+Helps identify security risks and weaknesses in Azure resources.
+Provides suggestions to improve security and protect resources from threats.
+3. Reliability
+
+Helps ensure Azure applications and resources remain available and work properly.
+Suggests improvements such as backups and redundancy to reduce downtime.
+4. Operational Excellence
+
+Helps improve how Azure resources are managed and monitored.
+Provides recommendations for better maintenance, monitoring, and resource management.
+5. Performance
+
+Helps identify resources that may not be performing efficiently.
+Suggests improvements to increase application speed and resource performance.
