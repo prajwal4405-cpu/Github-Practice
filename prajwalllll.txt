@@ -1,20 +1,4 @@
-1. Cost
-
-Helps identify resources that are not being used properly or are costing more than necessary.
-Suggests ways to reduce Azure spending, such as resizing underutilized virtual machines.
-2. Security
-
-Helps identify security risks and weaknesses in Azure resources.
-Provides suggestions to improve security and protect resources from threats.
-3. Reliability
-
-Helps ensure Azure applications and resources remain available and work properly.
-Suggests improvements such as backups and redundancy to reduce downtime.
-4. Operational Excellence
-
-Helps improve how Azure resources are managed and monitored.
-Provides recommendations for better maintenance, monitoring, and resource management.
-5. Performance
-
-Helps identify resources that may not be performing efficiently.
-Suggests improvements to increase application speed and resource performance.
+Detection	Service / Detection Period	Cost Impact	Explanation and Recommended Investigation
+Detection 1	Amazon Relational Database Service (RDS). 15 December 2026, duration: 1 day.	$3.96, impact: 19,800%.	AWS detected unusual RDS spending. Eight potential root-cause entries were identified across multiple regions, involving db.m7g.large and db.t4g.micro instance usage. The largest individual cost contribution shown was $0.65 in ap-southeast-2. Recommendation: Review RDS instance running hours, database usage, and regional spending to determine whether the costs were expected.
+Detection 2	Amazon Elastic Compute Cloud (EC2). 9–11 December 2026, duration: 3 days.	$12.21, impact: 6,105%.	AWS detected an unusual increase in EC2 spending. The anomaly history identified ten potential root-cause entries. Their individual usage details require further review. Recommendation: Investigate EC2 instance types, running hours, affected regions, and usage costs through AWS Cost Explorer.
+Detection 3	Amazon Relational Database Service (RDS). 10 December 2026, duration: 1 day.	$1.29, impact: N/A.	AWS identified another RDS spending anomaly with one potential root-cause entry. The specific contributing usage details require further review. Recommendation: Examine the RDS usage type, database instance activity, and regional costs to identify the reason for the anomaly.
