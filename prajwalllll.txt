@@ -1,1 +1,2 @@
 
+git remote set-url origin https://github.com/prajwal4405-cpu/hotstar-clone-project.git
